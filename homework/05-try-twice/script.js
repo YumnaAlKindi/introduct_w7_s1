@@ -2,7 +2,8 @@
 // Write a function that tries a task a second time when it fails.
 //
 // - Write an async function tryTwice(task). task is a function that returns a promise.
-// - Call task(). If the promise is rejected, call task() one more time and return its result. If the second call also fails, do not catch that error: it leaves the function as a rejected promise.
+// - Call task(). If the promise is rejected, call task() one more time and return its result. If the second call also fails, 
+//      do not catch that error: it leaves the function as a rejected promise.
 // - In main: log the result of tryTwice(flaky). Then try tryTwice(alwaysFails) and log "Error: " and the message in catch.
 //
 // Expected result:
@@ -30,3 +31,25 @@ function alwaysFails() {
 }
 
 // your code
+
+async function tryTwice(){
+  try{
+    return await tryTwice()
+  }catch(e){
+    return await tryTwice()
+  }
+
+}
+
+async function main(){
+  console.log(await tryTwice(flaky));
+
+  try{
+    await tryTwice(alwaysFails);
+  }
+  catch(e){
+    console.log("Error: "  + e.message);
+  }
+}
+
+main();
