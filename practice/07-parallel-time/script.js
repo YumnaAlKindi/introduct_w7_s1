@@ -23,3 +23,20 @@ function rounded(start) {
 }
 
 // your code
+async function sequential(){
+  const start = Date.now()
+  await loadUser()
+  await loadPosts()
+  console.log("Sequential: " + rounded(start)+ "ms")
+}
+sequential()
+
+async function parallel(){
+  const start = Date.now()
+  await Promise.all([loadUser(), loadPosts()])
+  console.log("Parallel: " + rounded(start) + "ms");
+}
+
+parallel()
+
+//Promise.race([loadUser(), loadPosts()]) --> returns the fastest code only

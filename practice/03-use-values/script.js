@@ -17,3 +17,15 @@ function getDiscount() {
 }
 
 // your code
+
+async function getFinalPrice(){
+  const price = await getPrice();
+  const discount = await getDiscount();
+
+  return price - price * discount;
+}
+
+getFinalPrice().then((m)=> console.log("price to pay: ",m));
+
+//top level await if the type of script is module
+// console.log(await getFinalPrice())

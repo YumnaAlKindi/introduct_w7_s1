@@ -26,3 +26,22 @@ function loadData(shouldFail) {
 }
 
 // your code
+
+async function show(shouldFail){
+  console.log("loadinggg...")
+
+  try{
+    console.log(await loadData(shouldFail))
+  }catch (e){
+    console.log(e.message)
+  } finally{
+    console.log("Finally")
+  }
+}
+
+async function run(){
+  await show(true);
+  await show(false)
+}
+
+run()

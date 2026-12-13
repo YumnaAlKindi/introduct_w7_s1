@@ -25,3 +25,21 @@ const keyboard = { name: "Keyboard", inStock: true };
 const mouse = { name: "Mouse", inStock: false };
 
 // your code
+async function tryToBuy(product){
+  try{
+    if(product.inStock){
+      console.log("Bought " + product.name);
+
+    }
+    else {
+      throw new Error (product.name + " is out of stock")
+    }
+  }catch(e){
+    console.log((e.message))
+  }finally{
+    console.log("finally")
+  }
+}
+
+tryToBuy(keyboard)
+tryToBuy(mouse)

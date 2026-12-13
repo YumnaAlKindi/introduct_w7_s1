@@ -25,3 +25,18 @@ function loadData(shouldFail) {
 const shouldFail = true;
 
 // your code
+
+async function catchError(){
+  const error = await loadData(shouldFail);
+  console.log(error);
+  
+}
+
+//arrow function
+const catchErrors = async () =>{
+ const error = await loadData(shouldFail);
+  console.log(error);
+}
+
+catchError().then((m)=> console.log(m))
+  .catch((e)=> console.log(e.message));
